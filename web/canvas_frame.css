@@ -1,0 +1,409 @@
+:root {
+  --text: #284c2b;
+  --text-muted: #6c806b;
+  --mask: #fff;
+  --arrow: #98b39a;
+  --lane-stroke: #cbdcc1;
+  --grid-dot: #cddfcf;
+  --frontend-stroke: #228e2b;
+  --frontend-fill: #e8f5e9;
+  --backend-stroke: #4c8551;
+  --backend-fill: #edf7f2;
+  --database-stroke: #53a059;
+  --database-fill: #edfdee;
+  --cloud-stroke: #6fa674;
+  --cloud-fill: #effdf0;
+  --messagebus-stroke: #7eaa81;
+  --messagebus-fill: #effaf0;
+  --external-stroke: #7da080;
+  --external-fill: #f3f9f3;
+  font-family: Inter,"DejaVu Sans",sans-serif;
+  color: var(--text);
+}
+* {
+  box-sizing: border-box;
+}
+html,body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #f4f8f0;
+}
+#canvasViewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  outline: none;
+  background-image: radial-gradient(#ccdbc4 1px,transparent 1px);
+  background-size: 22px 22px;
+  user-select: none;
+  cursor: default;
+}
+#canvasViewport.hand {
+  cursor: grab;
+}
+#canvasViewport.panning {
+  cursor: grabbing;
+}
+#canvasWorld {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+svg {
+  display: block;
+  overflow: visible;
+  font-family: Inter,"DejaVu Sans",sans-serif;
+}
+.c-mask {
+  fill: white;
+}
+.c-frontend {
+  fill: var(--frontend-fill);
+  stroke: var(--frontend-stroke);
+}
+.c-backend {
+  fill: var(--backend-fill);
+  stroke: var(--backend-stroke);
+}
+.c-external {
+  fill: white;
+  stroke: var(--external-stroke);
+}
+.t-primary {
+  fill: var(--text);
+}
+.t-muted {
+  fill: var(--text-muted);
+}
+.a-default {
+  stroke: var(--arrow);
+  fill: none;
+}
+.tree-label {
+  font-family: Inter,"DejaVu Sans",sans-serif;
+}
+.tree-root {
+  fill: #244a33 !important;
+}
+.tree-root~text {
+  fill: white;
+}
+.tree-selected>rect.c-mask {
+  stroke: #277c47;
+  stroke-width: 5;
+  filter: drop-shadow(0 3px 7px #32a23b25);
+}
+[data-node-id] {
+  cursor: move;
+  outline: none;
+}
+[data-node-id]:focus-visible>rect {
+  stroke: #277c47;
+  stroke-width: 3;
+}
+.selection-box {
+  position: fixed;
+  border: 1px solid #277c47;
+  background: #277c4715;
+  pointer-events: none;
+  z-index: 4;
+}
+svg>rect[fill="url(#grid)"] {
+  display: none;
+}
+[data-tree-expand-all] {
+  display: none !important;
+}
+svg [data-tree-hidden] {
+  display: none !important;
+}
+/* Timeline conserva el SVG de Archify y usa la misma cámara. */
+.timeline-lane {
+  fill: #eef5ee;
+}
+.timeline-axis text {
+  fill: #6c806b;
+}
+text {
+  font-family: Inter,"DejaVu Sans",sans-serif;
+}
+/* Tarjetas de seguimiento: proporción 280 × 176, como el mapa de Servinorte. */
+html,body {
+  background: var(--board-background,#f3f8ef);
+}
+.experiment-card {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  padding: 14px 15px;
+  background: white;
+  border: 1px solid #dfe9d9;
+  border-radius: 12px;
+  box-shadow: 0 2px 2px #284c2b0d;
+  color: #254b32;
+  font: 12px Inter,"DejaVu Sans",sans-serif;
+  cursor: move;
+}
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9px;
+  margin-bottom: 12px;
+}
+.card-heading span {
+  border-left: 5px solid var(--card-accent);
+  padding: 3px 0 3px 8px;
+  text-transform: uppercase;
+  color: var(--card-accent);
+  font-weight: 700;
+  max-width: 170px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-heading time {
+  color: #8b9d87;
+  font-size: 9px;
+  white-space: nowrap;
+}
+.card-title {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+  max-height: 38px;
+}
+.card-technique {
+  font-size: 10px;
+  color: #809578;
+  line-height: 1.4;
+  margin-top: 4px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.card-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.card-action {
+  cursor: pointer;
+  border: 0;
+  font: 700 10px Inter,"DejaVu Sans",sans-serif;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 8px;
+  border-radius: 14px;
+}
+.card-action:focus-visible {
+  outline: 2px solid #28642d;
+  outline-offset: 2px;
+}
+.card-status { background:#205d39;color:white;max-width:82px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap }
+.card-add,.card-edit { background:#e5efde;color:#315b36;width:28px;padding:0;font-size:15px }
+.card-data{padding:0 6px;font-size:9px}
+.card-data {
+  background: #5b996d;
+  color: white;
+}
+.card-note {
+  background: #deedcf;
+  color: #3e6034;
+  border: 1px solid #aac49a;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.card-action:disabled {
+  opacity: .28;
+  cursor: default;
+}
+.card-caption {
+  position: absolute;
+  left: 15px;
+  right: 135px;
+  bottom: 19px;
+  color: var(--card-accent);
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tree-selected .experiment-card {
+  border-color: #1d5637;
+  box-shadow: 0 0 0 1px #1d5637;
+}
+.tree-selected>rect.c-mask {
+  stroke: #1d5637;
+  stroke-width: 2;
+  filter: none;
+}
+[data-card-style=recto] .experiment-card {
+  border-radius: 3px;
+  box-shadow: none;
+}
+[data-card-style=redondeado] .experiment-card {
+  border-radius: 23px;
+}
+.note-popup {
+  position: fixed;
+  z-index: 10;
+  width: min(320px,calc(100vw - 20px));
+  padding: 12px 14px;
+  background: #e8f2dd;
+  border: 1px solid #abc49c;
+  border-radius: 9px;
+  box-shadow: 0 6px 24px #263d2828;
+  color: #35562e;
+  font: 12px Inter,"DejaVu Sans",sans-serif;
+  user-select: text;
+}
+.note-popup header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.note-popup button {
+  cursor: pointer;
+  background: #f1f7e9;
+  border: 1px solid #a6c292;
+  border-radius: 4px;
+  color: #35562e;
+  font-size: 17px;
+  padding: 0 8px;
+}
+.note-popup div {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 170px;
+  overflow: auto;
+  line-height: 1.6;
+}
+
+#cardLayer {
+  position:absolute;
+  left:0;
+  top:0;
+  pointer-events:none;
+}
+.node-card {
+  position:absolute;
+  pointer-events:auto;
+  outline:none;
+  user-select:none;
+  touch-action:none;
+}
+.node-card.dragging {
+  z-index:5;
+}
+.node-card[data-tree-hidden] {
+  display:none!important;
+}
+.hand .node-card,.hand .experiment-card {
+  cursor:grab;
+}
+.panning .node-card,.panning .experiment-card {
+  cursor:grabbing;
+}
+.node-card:focus-visible>.experiment-card {
+  outline:2px solid #36754d;
+  outline-offset:2px;
+}
+.replicate-badge {
+  position:absolute;
+  left:50%;
+  top:-45px;
+  transform:translateX(-50%);
+  height:29px;
+  min-width:52px;
+  border:1px solid #8bb58e;
+  border-radius:6px;
+  background:#edf5e6;
+  color:#245835;
+  z-index:2;
+}
+.replicate-badge::after {
+  content:'';
+  position:absolute;
+  height:15px;
+  left:50%;
+  bottom:-16px;
+  border-left:1px dashed #8bb58e;
+  pointer-events:none;
+}
+.card-ticket {
+  margin-top:7px;
+  font-size:9px;
+  color:#678360;
+  line-height:1.4;
+  max-height:29px;
+  overflow:hidden;
+}
+.card-ticket>div {
+  display:flex;
+  gap:5px;
+  justify-content:space-between;
+  height:13px;
+  line-height:13px;
+  align-items:baseline;
+}
+.card-ticket strong {
+  font-weight:500;
+  max-width:150px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.ticket-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:11px;
+}
+.ticket-table td {
+  padding:5px 4px;
+  vertical-align:top;
+  border-bottom:1px solid #c8dabb;
+  overflow-wrap:anywhere;
+}
+.ticket-table td:first-child {
+  font-weight:600;
+  width:40%;
+}
+.card-ticket>div>span {
+  max-width:105px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Resúmenes completos: los textos largos se ajustan dentro de cada columna. */
+.note-popup{max-width:calc(100vw - 20px);max-height:calc(100vh - 20px)}
+.note-popup header{gap:8px;min-width:0;align-items:flex-start}
+.note-popup header strong{min-width:0;overflow-wrap:anywhere}
+.note-popup header button{flex:0 0 28px;min-width:28px}
+.note-popup>.note-content{white-space:normal;overflow-x:hidden;overflow-y:auto;max-height:min(55vh,360px);min-width:0}
+.note-popup .ticket-table{table-layout:fixed;width:100%;max-width:100%;min-width:0;white-space:normal}
+.note-popup .ticket-table td{min-width:0;max-width:100%;white-space:normal;word-break:break-word;overflow-wrap:anywhere;line-height:1.45}
+.note-popup .ticket-table td:first-child{width:42%}
+.note-popup .ticket-table td:last-child{width:58%}
+.note-popup .note-content p{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.card-ticket>div{min-width:0}
+.card-ticket strong{flex:0 1 48%;min-width:0;max-width:48%}
+.card-ticket>div>span{flex:0 1 52%;min-width:0;max-width:52%}
+
+/* Fondo translúcido de la nota; el texto conserva contraste completo. */
+.note-popup{background:rgba(255,248,204,.94);backdrop-filter:blur(3px)}

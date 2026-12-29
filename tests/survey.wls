@@ -1,0 +1,20 @@
+(* Regresion del registro Survey: propuestas, NNLS y limites de refinamiento. *)
+Base=FileNameJoin[{DirectoryName[DirectoryName[$InputFileName]],"wolfram","Extensiones"}];
+Scan[Get[FileNameJoin[{Base,#}]]&,{"Comun.wl","Xps.wl","Survey.wl"}];
+Probar[Condicion_,Nombre_] := If[!TrueQ[Condicion],Print["FALLO: "<>Nombre];Quit[2],Print["OK: "<>Nombre]];
+Sol=AreasNoNegativasSurvey[{{1.,0.},{0.,1.},{1.,1.}},{2.,-1.,1.}];Probar[Norm[Sol-{1.5,0.}]<10^-8,"Areas no negativas"];
+Datos=Table[{X,20.+200 PerfilXPS[X,284.6,3.,.3,"Gaussiano"]+350 PerfilXPS[X,531.2,4.,.3,"Gaussiano"]},{X,0.,650.,.5}];
+Ref={<|"Nombre"->"C 1s","Buscar"->{282.,288.},"Separacion"->0.,"Ratio"->0.|>,<|"Nombre"->"O 1s","Buscar"->{527.,536.},"Separacion"->0.,"Ratio"->0.|>,<|"Nombre"->"Cs 3d","Buscar"->{722.,728.},"Separacion"->14.,"Ratio"->2/3|>};
+Picos=ProponerPicosSurvey[Datos,Ref];Probar[Length[Picos]==2,"No inventar familia ausente"];
+R=GraficarSurvey[Datos,Picos];Probar[AssociationQ[R]&&Length[R["Tabla"]]==3&&Min[R["Tabla"][[2;;,4]]]>=0,"Previsualizacion con areas positivas"];
+Refinado=GraficarSurvey[Datos,Picos,<|"Refinar"->True|>];
+Probar[TrueQ[Refinado["Refinado"]],"Refinamiento suave"];
+Probar[And@@MapThread[Abs[#1["Centro"]-#2["Centro"]]<=.20001&,{Refinado["ComponentesSurvey"],Picos}],"Centros dentro de +/-0.2 eV"];
+Probar[Length[GraficarSurvey[Datos,{}]["Tabla"]]==1,"Vista base sin componentes"];
+Fixture=CreateDirectory[];Export[FileNameJoin[{Fixture,"Survey.csv"}],Prepend[Datos,{"Binding energy","Intensity"}],"CSV"];
+Export[FileNameJoin[{Fixture,"Catalogo.json"}],<|"Survey"->Ref|>,"RawJSON"];
+Vista=PanelSurvey[<|"Fuentes"->{FileNameJoin[{Fixture,"Survey.csv"}]},"CatalogoXPS"->FileNameJoin[{Fixture,"Catalogo.json"}],"Salida"->FileNameJoin[{Fixture,"Resultados"}]|>];
+Cajas=ToBoxes[Vista];Probar[Head[Cajas]===DynamicModuleBox,"Panel Survey evaluable"];
+Print["DM3_NATIVO: ",MemberQ[$ImportFormats,"DM3"]];
+If[Environment["BITACORA_EXPORT_SURVEY_QA"]=="1",GuardarResultado[Refinado,FileNameJoin[{$TemporaryDirectory,"survey-validacion"}]];UsingFrontEnd[Export[FileNameJoin[{$TemporaryDirectory,"Panel-Survey.png"}],Rasterize[Vista,"Image",ImageResolution->90]]]];
+DeleteDirectory[Fixture,DeleteContents->True];Print["SURVEY_OK"];

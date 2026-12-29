@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "description": "Regiones de adquisición observadas en los archivos XPS de esta Biblioteca. No contiene asignaciones químicas ni ventanas de energía inferidas.",
+  "regions": [
+    { "id": "survey", "label": "Survey", "aliases": ["XPS Survey"], "element": null, "orbital": null, "kind": "survey", "energy_window_eV": null },
+    { "id": "C-1s", "label": "C 1s", "aliases": ["C1s", "C 1s"], "element": "C", "orbital": "1s", "kind": "high_resolution", "energy_window_eV": null },
+    { "id": "Pb-4f", "label": "Pb 4f", "aliases": ["Pb4f", "Pb 4f"], "element": "Pb", "orbital": "4f", "components": ["Pb 4f7/2", "Pb 4f5/2"], "kind": "high_resolution", "energy_window_eV": null },
+    { "id": "Cs-3d", "label": "Cs 3d", "aliases": ["Cs3d", "Cs 3d"], "element": "Cs", "orbital": "3d", "components": ["Cs 3d5/2", "Cs 3d3/2"], "kind": "high_resolution", "energy_window_eV": null },
+    { "id": "Br-3d", "label": "Br 3d", "aliases": ["Br3d", "Br 3d"], "element": "Br", "orbital": "3d", "kind": "high_resolution", "energy_window_eV": null },
+    { "id": "O-1s", "label": "O 1s", "aliases": ["O1s", "O 1s"], "element": "O", "orbital": "1s", "kind": "high_resolution", "energy_window_eV": null },
+    { "id": "N-1s", "label": "N 1s", "aliases": ["N1s", "N 1s"], "element": "N", "orbital": "1s", "kind": "high_resolution", "energy_window_eV": null },
+    { "id": "S-2p", "label": "S 2p", "aliases": ["S2p", "S 2p"], "element": "S", "orbital": "2p", "kind": "high_resolution", "energy_window_eV": null }
+  ],
+  "rules": [
+    "La región medida (por ejemplo, Pb 4f) se registra separada de los componentes que se ajusten dentro de esa región.",
+    "Las ventanas de energía quedan vacías hasta confirmar el archivo del instrumento y la configuración de adquisición.",
+    "Las regiones Survey y de alta resolución son mediciones; los nombres de compuestos o estados químicos no se infieren de la etiqueta del archivo."
+  ]
+}

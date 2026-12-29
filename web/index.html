@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="token" content="__TOKEN__">
+  <title>Bitácora de síntesis</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+  <script defer src="/materials.js"></script>
+  <script defer src="/forms.js"></script>
+  <script defer src="/records.js"></script>
+  <script defer src="/characterizations.js"></script>
+  <script defer src="/analysis.js"></script>
+  <script defer src="/configuration.js"></script>
+  <script defer src="/map.js"></script>
+  <script defer src="/help.js"></script>
+  <script defer src="/registration.js"></script>
+  <script defer src="/calendar.js"></script>
+  <script defer src="/methods.js"></script>
+  <script defer src="/reporting.js"></script>
+  <script defer src="/organize.js"></script>
+  <script defer src="/pending.js"></script>
+  <script defer src="/extensions.js"></script>
+  <script defer src="/shell.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/">BITÁCORA<small>Laboratorio</small></a>
+    <nav aria-label="Secciones">
+      <button id="registry" data-section="syntheses" class="active">Síntesis</button>
+      <button data-section="precursors">Precursores</button>
+      <button data-section="materials">Materiales</button>
+      <button data-section="references">Referencias</button>
+      <button data-section="history">Históricos</button>
+    </nav>
+    <footer>
+      <button id="settings">Configuración</button>
+      <button id="help">Ayuda y formatos</button>
+      <button id="backup">Respaldar catálogo</button>
+      <button id="stop">Cerrar programa</button>
+      <small>Almacenamiento local</small>
+    </footer>
+  </aside>
+  <main>
+    <nav id="sectionTabs" aria-label="Apartados de la bitácora"></nav>
+    <header class="page-header">
+      <button id="canvasHome">← Mapa</button>
+      <div><div class="eyebrow" id="crumb">LABORATORIO / SÍNTESIS</div><h1 id="title">Síntesis</h1><p id="subtitle">Selecciona una fila para consultar su línea de tiempo.</p></div>
+      <div id="headerActions"></div>
+    </header>
+    <nav id="tabs" aria-label="Opciones de la página"></nav>
+    <div id="content"></div>
+  </main>
+  <dialog id="modal"><div id="modalContent"></div></dialog>
+  <div role="status" id="toast"></div>
+</body>
+</html>

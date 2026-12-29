@@ -1,0 +1,5 @@
+# Integración en la bitácora de síntesis — 28-oct-2026
+
+Se reutiliza el motor local incluido en Servinorte Financial: Archify 3.2.0, commit 81c6be8d87090670c45d08a8f97f9d29c5af0bec. Se conservan LICENSE, LICENSE-MIT, NOTICE y THIRD_PARTY_NOTICES. La adaptación española del renderizador temporal es la indicada en SERVINORTE-MODIFICATIONS.md. Se excluyeron ejemplos y la guía de autoría; no se requiere instalación npm ni una consulta de actualizaciones para generar diagramas.
+
+La integración propia está en tracking_map.py y web/configuration.js. Las extensiones locales de tamaño de tarjetas y su validación están documentadas en LOCAL-CHANGES.md. El HTML generado recibe una política de red cerrada y un adaptador de mensajes para notificar carga y selección de nodos al contenedor aislado. Los mensajes declaran selección, notas y acciones sobre IDs; el contenedor valida su origen y los resuelve mediante la API autenticada. El contenedor verifica la ventana de origen y el ID registrado antes de mostrar un detalle. El HTML exportado conserva el visor y funciona como documento independiente.
